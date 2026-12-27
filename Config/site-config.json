@@ -1,0 +1,18 @@
+{
+  "project": "InteractUp Digital Experience",
+  "version": "0.1.0",
+  "release_date": "2026-12-26",
+  "mode": "static",
+  "local_entry": "Website/index.html",
+  "backend_required": false,
+  "external_destinations": {
+    "official_site": "https://interactup.in/",
+    "linkedin": "https://www.linkedin.com/company/interactup/",
+    "community_whatsapp": "https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0"
+  },
+  "privacy": {
+    "microphone_access": false,
+    "audio_recording": false,
+    "custom_data_collection": false
+  }
+}

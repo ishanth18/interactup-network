@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InteractUp Network — India's Student, Mentor, College & Partner Hub</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Supabase JS v2 SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              light: '#4F46E5',
+              dark: '#6366F1',
+              hoverLight: '#4338CA',
+              hoverDark: '#818CF8',
+            }
+          },
+          boxShadow: {
+            'indigo-glow': '0 0 24px -4px rgba(99, 102, 241, 0.45)',
+            'soft': '0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.03)',
+            'card-hover': '0 10px 28px -10px rgba(15, 23, 42, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Theme Initialization Script (Prevents Flash) -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('interactup-theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && systemDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(63, 63, 70, 0.7); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeSlideUp 0.28s ease-out forwards; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-enter { animation: toastIn 0.22s ease-out forwards; }
+  </style>
+</head>
+
+<body class="bg-[#FAFAFA] dark:bg-[#0E0E10] text-[#0F172A] dark:text-[#F4F4F5] font-sans antialiased transition-colors duration-200 selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:text-indigo-300">
+
+  <!-- =====================================================================
+       1. FULL-SCREEN AUTHENTICATION & ROLE SELECTION PORTAL (Logged Out)
+       ===================================================================== -->
+  <div id="authPortal" class="min-h-screen flex flex-col lg:flex-row bg-[#FAFAFA] dark:bg-[#0E0E10] transition-colors duration-200">
+    <!-- Left Visual Hero Side -->
+    <div class="relative lg:w-[46%] xl:w-[48%] min-h-[260px] lg:min-h-screen overflow-hidden flex flex-col justify-between p-6 sm:p-10 text-white">
+      <img
+        src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=80"
+        onerror="this.src='https://placehold.co/1200x900/312e81/ffffff?text=InteractUp+Network'"
+        alt="Students collaborating"
+        class="absolute inset-0 w-full h-full object-cover scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-br from-indigo-950/92 via-indigo-900/82 to-violet-950/90"></div>
+
+      <!-- Brand Top -->
+      <div class="relative z-10 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg">
+            <i data-lucide="layers" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <span class="text-xl font-extrabold tracking-tight block leading-none">InteractUp</span>
+            <span class="text-[11px] font-medium text-indigo-200 tracking-wider uppercase">National Youth Network</span>
+          </div>
+        </div>
+        <a
+          href="https://chat.whatsapp.com/LVXuFXetdjK0S8jAUXOZgh"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 transition-colors"
+        >
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          <span>Community</span>
+        </a>
+      </div>
+
+      <!-- Center Message -->
+      <div class="relative z-10 my-8 lg:my-0 space-y-4 max-w-lg">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-semibold">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+          Reimagining Youth Leadership & Collaboration
+        </div>
+        <h1 class="text-3xl sm:text-4xl xl:text-5xl font-extrabold tracking-tight leading-[1.12]">
+          One network for students, mentors, colleges & partners.
+        </h1>
+        <p class="text-sm sm:text-base text-indigo-100/90 leading-relaxed">
+          Join India's interactive education ecosystem. Collaborate on national hackathons, share verified study resources, host live sessions, and unlock internships.
+        </p>
+      </div>
+
+      <!-- Bottom Ecosystem Badges -->
+      <div class="relative z-10 hidden sm:grid grid-cols-3 gap-3 pt-4 border-t border-white/15">
+        <div>
+          <p class="text-xl font-extrabold">5 Roles</p>
+          <p class="text-xs text-indigo-200">Tailored Dashboards</p>
+        </div>
+        <div>
+          <p class="text-xl font-extrabold">Pan-India</p>
+          <p class="text-xs text-indigo-200">Colleges & Mentors</p>
+        </div>
+        <div>
+          <p class="text-xl font-extrabold">₹50K+</p>
+          <p class="text-xs text-indigo-200">Hackathon Pool</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Auth & Role Selection Panel -->
+    <div class="flex-1 flex flex-col justify-center items-center p-5 sm:p-8 lg:p-12 relative">
+      <!-- Top Right Theme Switch -->
+      <div class="absolute top-4 right-4 sm:top-6 sm:right-6 flex items-center gap-2">
+        <button onclick="toggleTheme()" aria-label="Toggle theme" class="p-2.5 rounded-xl bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] text-slate-600 dark:text-zinc-300 hover:border-[#4F46E5] transition-colors shadow-soft">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+        </button>
+      </div>
+
+      <div class="w-full max-w-xl space-y-6 animate-fade-up">
+        <div class="space-y-1.5">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Choose your role to continue</h2>
+          <p class="text-sm text-[#475569] dark:text-[#A1A1AA]">
+            Select your account type. Only the Admin account is pre-created; all other roles sign up to join.
+          </p>
+        </div>
+
+        <!-- 5 Role Selector Cards -->
+        <div id="roleSelectorGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Auth Form Card -->
+        <div class="bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+          <!-- Role Header + Mode Tabs -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E5E7EB] dark:border-[#27272A]">
+            <div class="flex items-center gap-2.5">
+              <div id="selectedRoleIconWrap" class="w-9 h-9 rounded-xl flex items-center justify-center bg-indigo-50 text-[#4F46E5] dark:bg-indigo-500/15 dark:text-[#818CF8]"></div>
+              <div>
+                <h3 id="selectedRoleTitle" class="text-sm font-bold leading-tight">Student Portal</h3>
+                <p id="selectedRoleSub" class="text-[11px] text-[#475569] dark:text-[#A1A1AA]">Create account or sign in</p>
+              </div>
+            </div>
+
+            <!-- Login / Sign Up Switcher (Hidden for Admin) -->
+            <div id="authModeTabs" class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A]">
+              <button type="button" id="tabLoginBtn" onclick="setAuthMode('login')" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all">Login</button>
+              <button type="button" id="tabSignupBtn" onclick="setAuthMode('signup')" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all">Sign Up</button>
+            </div>
+          </div>
+
+          <!-- Admin Notice (Only visible on Admin role) -->
+          <div id="adminNoticeBox" class="hidden rounded-xl p-3 bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/30 text-xs text-indigo-900 dark:text-indigo-200 space-y-1">
+            <div class="flex items-center gap-1.5 font-bold">
+              <i data-lucide="shield-check" class="w-4 h-4 text-[#4F46E5] dark:text-[#818CF8]"></i>
+              Pre-Created Admin Account (Login Only)
+            </div>
+            <p class="leading-relaxed">
+              Email: <code class="font-mono font-semibold bg-white/70 dark:bg-black/30 px-1.5 py-0.5 rounded">admin@interactup.in</code><br />
+              Password: <code class="font-mono font-semibold bg-white/70 dark:bg-black/30 px-1.5 py-0.5 rounded">Admin@InteractUp2026</code>
+            </p>
+            <p class="text-[11px] opacity-80">Public signup is disabled for Admin.</p>
+          </div>
+
+          <!-- Dynamic Auth Form -->
+          <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-3.5">
+            <div id="signupExtraFields" class="hidden space-y-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Full Name *</label>
+                  <input id="authName" type="text" placeholder="e.g., Priya Sharma" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+                </div>
+                <div>
+                  <label id="authOrgLabel" class="block text-xs font-semibold mb-1">College / Organization *</label>
+                  <input id="authOrg" type="text" placeholder="e.g., NIT Surathkal" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+                </div>
+              </div>
+              <div>
+                <label id="authBioLabel" class="block text-xs font-semibold mb-1">Department / Role Title</label>
+                <input id="authTitle" type="text" placeholder="e.g., CSE '27 / Senior Mentor / Hiring Lead" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Email Address *</label>
+              <input id="authEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Password *</label>
+              <input id="authPassword" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+            </div>
+
+            <button id="authSubmitBtn" type="submit" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-[#4F46E5] hover:bg-[#4338CA] dark:bg-[#6366F1] dark:hover:bg-[#818CF8] shadow-sm dark:shadow-indigo-glow transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              <span>Sign In</span>
+            </button>
+          </form>
+
+          <p id="authErrorMsg" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 rounded-xl px-3 py-2"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. AUTHENTICATED MAIN APPLICATION SHELL
+       ===================================================================== -->
+  <div id="appShell" class="hidden min-h-screen flex flex-col">
+
+    <!-- STICKY TOP NAVBAR -->
+    <header class="sticky top-0 z-40 w-full border-b border-[#E5E7EB] dark:border-[#27272A] bg-white/85 dark:bg-[#0E0E10]/85 backdrop-blur-md transition-colors duration-200">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <!-- Left: Mobile Menu + Brand -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button id="mobileMenuBtn" aria-label="Open menu" class="lg:hidden p-2 rounded-xl text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <a href="#top" onclick="switchView('feed'); return false;" class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#4F46E5] to-[#6366F1] flex items-center justify-center shadow-sm dark:shadow-indigo-glow">
+              <i data-lucide="layers" class="w-5 h-5 text-white"></i>
+            </div>
+            <span class="text-lg font-extrabold tracking-tight">InteractUp</span>
+          </a>
+        </div>
+
+        <!-- Center: Search (Cmd+K) -->
+        <div class="flex-1 max-w-md mx-2 hidden sm:block">
+          <button onclick="openCommandPalette()" class="w-full flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-slate-100/80 dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] text-sm text-slate-500 dark:text-zinc-400 hover:border-[#4F46E5]/50 transition-all">
+            <span class="flex items-center gap-2 truncate">
+              <i data-lucide="search" class="w-4 h-4 shrink-0"></i>
+              <span class="truncate">Search resources, users, sessions...</span>
+            </span>
+            <kbd class="hidden md:inline-flex px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700">⌘K</kbd>
+          </button>
+        </div>
+
+        <!-- Right: Actions & Profile -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Role Badge -->
+          <span id="navRoleBadge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border"></span>
+
+          <button onclick="openCommandPalette()" aria-label="Search" class="sm:hidden p-2 rounded-xl text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-800">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+
+          <button onclick="toggleTheme()" aria-label="Toggle theme" class="p-2.5 rounded-xl border border-transparent hover:border-[#E5E7EB] dark:hover:border-[#27272A] hover:bg-slate-100 dark:hover:bg-[#18181B] transition-colors">
+            <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+            <i data-lucide="moon" class="w-5 h-5 block dark:hidden text-slate-600"></i>
+          </button>
+
+          <!-- Notifications -->
+          <div class="relative">
+            <button id="notifBtn" onclick="toggleDropdown('notifDropdown')" aria-label="Notifications" class="relative p-2.5 rounded-xl border border-transparent hover:border-[#E5E7EB] dark:hover:border-[#27272A] hover:bg-slate-100 dark:hover:bg-[#18181B]">
+              <i data-lucide="bell" class="w-5 h-5"></i>
+              <span id="notifDot" class="hidden absolute top-2 right-2 w-2 h-2 rounded-full bg-[#4F46E5] ring-2 ring-white dark:ring-[#0E0E10]"></span>
+            </button>
+            <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 rounded-2xl bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] shadow-xl overflow-hidden z-50">
+              <div class="px-4 py-3 border-b border-[#E5E7EB] dark:border-[#27272A] flex items-center justify-between">
+                <h3 class="text-sm font-bold">Notifications</h3>
+                <button onclick="clearNotifications()" class="text-xs font-medium text-[#4F46E5] dark:text-[#818CF8] hover:underline">Clear</button>
+              </div>
+              <div id="notifList" class="max-h-72 overflow-y-auto divide-y divide-[#E5E7EB] dark:divide-[#27272A]"></div>
+            </div>
+          </div>
+
+          <!-- Profile Menu -->
+          <div class="relative">
+            <button onclick="toggleDropdown('profileDropdown')" class="flex items-center gap-2 p-1 pr-2.5 rounded-xl border border-[#E5E7EB] dark:border-[#27272A] bg-white dark:bg-[#18181B] hover:border-[#4F46E5]/50 transition-all">
+              <div id="navUserAvatar" class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 to-violet-500 text-white text-xs font-bold flex items-center justify-center"></div>
+              <span id="navUserName" class="hidden md:block text-xs font-semibold max-w-[100px] truncate"></span>
+              <i data-lucide="chevron-down" class="hidden md:block w-3.5 h-3.5 text-slate-400"></i>
+            </button>
+            <div id="profileDropdown" class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] shadow-xl p-4 z-50 space-y-3">
+              <div class="pb-3 border-b border-[#E5E7EB] dark:border-[#27272A]">
+                <p id="ddUserName" class="text-sm font-bold truncate"></p>
+                <p id="ddUserEmail" class="text-xs text-[#475569] dark:text-[#A1A1AA] truncate"></p>
+                <p id="ddUserOrg" class="text-[11px] font-medium text-[#4F46E5] dark:text-[#818CF8] mt-1 truncate"></p>
+              </div>
+              <a
+                href="https://chat.whatsapp.com/LVXuFXetdjK0S8jAUXOZgh"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full px-3 py-2 rounded-xl text-xs font-medium hover:bg-slate-100 dark:hover:bg-zinc-800 flex items-center gap-2"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+                Join WhatsApp Group
+              </a>
+              <button onclick="logoutUser()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 flex items-center gap-2">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MOBILE DRAWER -->
+    <div id="mobileDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs lg:hidden" onclick="closeMobileDrawer()"></div>
+    <aside id="mobileDrawer" class="fixed top-0 left-0 z-50 h-full w-72 bg-white dark:bg-[#18181B] border-r border-[#E5E7EB] dark:border-[#27272A] transform -translate-x-full transition-transform duration-200 lg:hidden flex flex-col">
+      <div class="p-4 border-b border-[#E5E7EB] dark:border-[#27272A] flex items-center justify-between">
+        <span class="font-extrabold text-base flex items-center gap-2">
+          <i data-lucide="layers" class="w-5 h-5 text-[#4F46E5]"></i> InteractUp
+        </span>
+        <button onclick="closeMobileDrawer()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="mobileDrawerContent" class="p-4 space-y-2 overflow-y-auto flex-1"></div>
+    </aside>
+
+    <!-- MAIN 3-COLUMN LAYOUT -->
+    <div id="top" class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-6 pb-24 lg:pb-12 flex-1">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="hidden lg:block lg:col-span-3 xl:col-span-2 sticky top-[88px] space-y-4">
+          <nav id="desktopSidebarNav" class="bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] rounded-2xl p-2 shadow-soft space-y-1">
+            <!-- Rendered dynamically based on role -->
+          </nav>
+
+          <!-- Collapsible Subject Categories -->
+          <div class="bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] rounded-2xl p-3 shadow-soft">
+            <button onclick="toggleCategories()" class="w-full flex items-center justify-between text-xs font-bold px-1 py-1">
+              <span>Subject Tracks</span>
+              <i id="catChevron" data-lucide="chevron-down" class="w-3.5 h-3.5 text-[#475569] dark:text-[#A1A1AA] transition-transform"></i>
+            </button>
+            <div id="categoriesList" class="mt-2 space-y-1"></div>
+          </div>
+
+          <!-- Role Quick Action Card -->
+          <div id="roleActionCard" class="rounded-2xl p-4 bg-gradient-to-br from-indigo-50 to-white dark:from-indigo-500/10 dark:to-[#18181B] border border-indigo-200/70 dark:border-indigo-500/25 shadow-soft"></div>
+        </aside>
+
+        <!-- CENTRAL CONTENT -->
+        <main class="lg:col-span-6 xl:col-span-7 space-y-5 min-w-0">
+
+          <!-- VIEW: FEED -->
+          <section id="view-feed" class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h1 class="text-2xl font-extrabold tracking-tight">Community Feed</h1>
+                <p class="text-sm text-[#475569] dark:text-[#A1A1AA]">Live resources, opportunities, and discussions across InteractUp.</p>
+              </div>
+              <button onclick="openCreatePostModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#4F46E5] hover:bg-[#4338CA] dark:bg-[#6366F1] dark:hover:bg-[#818CF8] shadow-sm dark:shadow-indigo-glow transition-all shrink-0">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span id="primaryCreateBtnLabel">Share Resource</span>
+              </button>
+            </div>
+
+            <!-- Hero Hackathon Banner with Imagery -->
+            <div class="relative overflow-hidden rounded-2xl border border-indigo-200/80 dark:border-indigo-500/30 shadow-soft text-white min-h-[150px] flex items-center">
+              <img
+                src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80"
+                onerror="this.src='https://placehold.co/1200x400/4338ca/ffffff?text=InteractUp+Hackathon'"
+                alt="Hackathon innovation banner"
+                class="absolute inset-0 w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-r from-indigo-950/95 via-indigo-900/85 to-violet-900/65"></div>
+              <div class="relative p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full">
+                <div class="space-y-1.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-xs text-[11px] font-semibold uppercase tracking-wide">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+                    National Hackathon · Round 1
+                  </span>
+                  <h2 class="text-lg sm:text-xl font-extrabold leading-snug">Reimagine InteractUp's Digital Identity</h2>
+                  <p class="text-xs sm:text-sm text-indigo-100 max-w-lg">₹50,000 prize pool, internships with InteractUp & up to ₹50,000 deployment bonus.</p>
+                </div>
+                <button onclick="openCreatePostModal('Hackathons')" class="px-4 py-2 rounded-xl bg-white text-[#4F46E5] font-semibold text-xs sm:text-sm hover:bg-indigo-50 transition-colors shrink-0">
+                  Post Update
+                </button>
+              </div>
+            </div>
+
+            <!-- Topic Chips -->
+            <div id="filterChipsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+            <!-- Posts Container -->
+            <div id="feedContainer" class="space-y-4"></div>
+          </section>
+
+          <!-- VIEW: COURSES -->
+          <section id="view-courses" class="hidden space-y-5">
+            <div>
+              <h1 class="text-2xl font-extrabold tracking-tight">Skill Tracks & Bootcamps</h1>
+              <p class="text-sm text-[#475569] dark:text-[#A1A1AA]">Curated learning paths for students and young professionals.</p>
+            </div>
+            <div id="coursesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </section>
+
+          <!-- VIEW: STUDY ROOMS / SESSIONS -->
+          <section id="view-rooms" class="hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 class="text-2xl font-extrabold tracking-tight">Live Study Sessions</h1>
+                <p class="text-sm text-[#475569] dark:text-[#A1A1AA]">Hosted by Mentors, Staff, Colleges, and Admin.</p>
+              </div>
+              <button id="hostSessionBtn" onclick="openSessionModal()" class="hidden items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#4F46E5] dark:bg-[#6366F1] shadow-sm">
+                <i data-lucide="video" class="w-4 h-4"></i> Host Session
+              </button>
+            </div>
+            <div id="roomsContainer" class="space-y-4"></div>
+          </section>
+
+          <!-- VIEW: BOOKMARKS -->
+          <section id="view-bookmarks" class="hidden space-y-5">
+            <div>
+              <h1 class="text-2xl font-extrabold tracking-tight">Saved Bookmarks</h1>
+              <p class="text-sm text-[#475569] dark:text-[#A1A1AA]">Posts and resources you bookmarked for later.</p>
+            </div>
+            <div id="bookmarksContainer" class="space-y-4"></div>
+          </section>
+
+          <!-- VIEW: MENTORS / DIRECTORY -->
+          <section id="view-mentors" class="hidden space-y-5">
+            <div>
+              <h1 class="text-2xl font-extrabold tracking-tight">Registered Mentors, Colleges & Partners</h1>
+              <p class="text-sm text-[#475569] dark:text-[#A1A1AA]">Directory dynamically populated from registered accounts.</p>
+            </div>
+            <div id="mentorsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </section>
+
+          <!-- VIEW: ADMIN CONSOLE -->
+          <section id="view-admin" class="hidden space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 class="text-2xl font-extrabold tracking-tight flex items-center gap-2">
+                  <i data-lucide="shield-check" class="w-6 h-6 text-[#4F46E5] dark:text-[#818CF8]"></i>
+                  Admin Console
+                </h1>
+                <p class="text-sm text-[#475569] dark:text-[#A1A1AA]">Manage registered accounts, verify mentors/partners, and moderate content.</p>
+              </div>
+              <button onclick="openCreatePostModal('Announcement')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#4F46E5] dark:bg-[#6366F1]">
+                <i data-lucide="megaphone" class="w-4 h-4"></i> Official Announcement
+              </button>
+            </div>
+
+            <!-- Live Analytics Counters -->
+            <div id="adminStatsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+            <!-- User Management Table -->
+            <div class="bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] rounded-2xl overflow-hidden shadow-soft">
+              <div class="px-5 py-4 border-b border-[#E5E7EB] dark:border-[#27272A] flex items-center justify-between">
+                <h3 class="text-sm font-bold">Registered Users Directory</h3>
+                <span id="adminUserCountBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-[#4F46E5] dark:bg-indigo-500/15 dark:text-[#818CF8]"></span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-[#FAFAFA] dark:bg-[#0E0E10] text-[#475569] dark:text-[#A1A1AA] border-b border-[#E5E7EB] dark:border-[#27272A]">
+                    <tr>
+                      <th class="px-4 py-3 font-semibold">User</th>
+                      <th class="px-4 py-3 font-semibold">Role</th>
+                      <th class="px-4 py-3 font-semibold">Org / College</th>
+                      <th class="px-4 py-3 font-semibold">Status</th>
+                      <th class="px-4 py-3 font-semibold text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminUsersTableBody" class="divide-y divide-[#E5E7EB] dark:divide-[#27272A]"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- RIGHT PANEL -->
+        <aside class="lg:col-span-3 xl:col-span-3 sticky top-[88px] space-y-5">
+          <!-- Weekly Streak Widget -->
+          <div class="bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] rounded-2xl p-5 shadow-soft space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-500/15 flex items-center justify-center">
+                  <i data-lucide="flame" class="w-4 h-4 text-amber-500"></i>
+                </span>
+                <div>
+                  <h3 class="text-sm font-bold">Your Activity</h3>
+                  <p id="streakSubtitle" class="text-[11px] text-[#475569] dark:text-[#A1A1AA]">Active member</p>
+                </div>
+              </div>
+              <span id="userXpBadge" class="text-xs font-bold text-[#4F46E5] dark:text-[#818CF8]">0 XP</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-zinc-800 overflow-hidden">
+              <div id="userXpBar" class="h-full rounded-full bg-gradient-to-r from-[#4F46E5] to-violet-500 transition-all duration-300" style="width: 10%;"></div>
+            </div>
+            <p class="text-[11px] text-[#475569] dark:text-[#A1A1AA]">Earn XP by sharing resources (+25), commenting (+10), and joining sessions (+15).</p>
+          </div>
+
+          <!-- Upcoming Live Sessions -->
+          <div class="bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] rounded-2xl p-5 shadow-soft space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold">Live Study Sessions</h3>
+              <button onclick="switchView('rooms')" class="text-xs font-semibold text-[#4F46E5] dark:text-[#818CF8] hover:underline">View all</button>
+            </div>
+            <div id="rightSessionsList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Dynamic Leaderboard -->
+          <div class="bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] rounded-2xl p-5 shadow-soft space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold">Top Contributors</h3>
+              <span class="text-[11px] text-[#475569] dark:text-[#A1A1AA]">Weekly</span>
+            </div>
+            <div id="leaderboardList" class="space-y-2.5"></div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[#E5E7EB] dark:border-[#27272A] bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-md px-2 py-2 flex items-center justify-around"></nav>
+  </div>
+
+  <!-- =====================================================================
+       3. MODALS (Create Post, Host Session, Cmd+K)
+       ===================================================================== -->
+
+  <!-- CREATE POST / OPPORTUNITY MODAL -->
+  <div id="createPostModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] shadow-2xl overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 border-b border-[#E5E7EB] dark:border-[#27272A] flex items-center justify-between">
+        <h3 class="text-base font-bold">Share Resource / Opportunity</h3>
+        <button onclick="closeModal('createPostModal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="handleCreatePost(event)" class="p-6 space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Title *</label>
+          <input id="postTitleInput" required type="text" placeholder="e.g., DSA Roadmap or Summer Internship Opening" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Category *</label>
+            <select id="postCategoryInput" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]">
+              <option>Study Notes</option>
+              <option>Hackathons</option>
+              <option>UI/UX</option>
+              <option>Internships</option>
+              <option>Leadership</option>
+              <option>Entrepreneurship</option>
+              <option>Announcement</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Tags (comma separated)</label>
+            <input id="postTagsInput" type="text" placeholder="React, AI, Design" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Description / Summary *</label>
+          <textarea id="postSummaryInput" required rows="3" placeholder="Write key takeaways, instructions, or opportunity details..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Cover Image URL (Optional)</label>
+          <input id="postImageInput" type="url" placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('createPostModal')" class="px-4 py-2 rounded-xl text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-[#4F46E5] dark:bg-[#6366F1]">Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- HOST STUDY SESSION MODAL -->
+  <div id="sessionModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] shadow-2xl overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 border-b border-[#E5E7EB] dark:border-[#27272A] flex items-center justify-between">
+        <h3 class="text-base font-bold">Schedule Live Study Session</h3>
+        <button onclick="closeModal('sessionModal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="handleCreateSession(event)" class="p-6 space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Session Title *</label>
+          <input id="sessionTitleInput" required type="text" placeholder="e.g., System Design Mock Review" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Schedule *</label>
+            <input id="sessionScheduleInput" required type="text" placeholder="Sun · 7:00 PM IST" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Topic *</label>
+            <input id="sessionTopicInput" required type="text" placeholder="Engineering" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Meeting Link (Optional)</label>
+          <input id="sessionLinkInput" type="url" placeholder="https://meet.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('sessionModal')" class="px-4 py-2 rounded-xl text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-[#4F46E5] dark:bg-[#6366F1]">Create Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE (Cmd+K) -->
+  <div id="commandPaletteModal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/50 backdrop-blur-xs">
+    <div class="w-full max-w-xl rounded-2xl bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] shadow-2xl overflow-hidden animate-fade-up">
+      <div class="flex items-center gap-3 px-4 py-3 border-b border-[#E5E7EB] dark:border-[#27272A]">
+        <i data-lucide="search" class="w-5 h-5 text-[#4F46E5] dark:text-[#818CF8]"></i>
+        <input id="commandSearchInput" type="text" placeholder="Search posts, users, or sessions..." class="w-full bg-transparent text-sm focus:outline-none" />
+        <button onclick="closeModal('commandPaletteModal')" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-zinc-800">ESC</button>
+      </div>
+      <div id="commandResults" class="max-h-72 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =====================================================================
+       4. APPLICATION LOGIC (Silent Supabase Init + LocalStorage Fallback)
+       ===================================================================== -->
+  <script>
+    // -------------------- SILENT SUPABASE CONFIG --------------------
+    const SUPABASE_URL = 'https://okuggoklcsitpzmiqlgn.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_sz-x4XfpFB2UA95JnPXCEQ_mK1uc6X6';
+    const SITE_REDIRECT_URL = 'https://interactup-brown.vercel.app/';
+
+    const supabaseClient = (window.supabase && SUPABASE_URL && SUPABASE_KEY)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
+
+    // -------------------- CONSTANTS & ROLE METADATA --------------------
+    const DB_KEYS = {
+      users: 'iu_users_v2',
+      posts: 'iu_posts_v2',
+      sessions: 'iu_sessions_v2',
+      sessionUser: 'iu_current_user_v2',
+      notifications: 'iu_notifs_v2'
+    };
+
+    const ADMIN_DEFAULT = {
+      email: 'admin@interactup.in',
+      password: 'Admin@InteractUp2026',
+      name: 'InteractUp Admin',
+      role: 'admin',
+      org: 'InteractUp HQ',
+      title: 'Platform Administrator',
+      verified: true,
+      xp: 0,
+      createdAt: new Date().toISOString()
+    };
+
+    const ROLES = {
+      student: { label: 'Student', icon: 'graduation-cap', color: 'indigo', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30', desc: 'Learn, share & collaborate', orgLabel: 'College / University *' },
+      mentor: { label: 'Mentor / Staff', icon: 'presentation', color: 'emerald', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30', desc: 'Host sessions & verify posts', orgLabel: 'Organization / Institute *' },
+      college: { label: 'College', icon: 'building-2', color: 'amber', badge: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30', desc: 'Campus chapters & events', orgLabel: 'Institution Name *' },
+      company: { label: 'Company', icon: 'briefcase', color: 'violet', badge: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-500/15 dark:text-violet-300 dark:border-violet-500/30', desc: 'Internships & partnerships', orgLabel: 'Company / Brand Name *' },
+      admin: { label: 'Admin', icon: 'shield-check', color: 'rose', badge: 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30', desc: 'Pre-created HQ login', orgLabel: 'InteractUp HQ' }
+    };
+
+    const TOPICS = ['All', 'Announcement', 'Hackathons', 'Study Notes', 'UI/UX', 'Internships', 'Leadership', 'Entrepreneurship'];
+    const SUBJECT_TRACKS = ['DSA & Algorithms', 'Full-Stack Web', 'AI & Data Science', 'Product Design', 'Startup Strategy'];
+
+    const COURSES = [
+      { title: 'Full-Stack Web with Next.js & AI', provider: 'InteractUp Academy', duration: '4 Weeks', level: 'Intermediate', img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Product Design & Design Systems', provider: 'Design Collective', duration: '3 Weeks', level: 'Beginner', img: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Youth Leadership & Community Ops', provider: 'InteractUp NGO', duration: '2 Weeks', level: 'All Levels', img: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80' },
+      { title: 'Zero-to-One Startup Lab', provider: 'Partner Founders Hub', duration: '5 Weeks', level: 'Intermediate', img: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    // -------------------- STATE --------------------
+    let selectedRole = 'student';
+    let authMode = 'login';
+    let currentView = 'feed';
+    let selectedTopic = 'All';
+    let currentUser = null;
+    let categoriesOpen = true;
+
+    function getLocal(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+    function setLocal(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (_) {}
+    }
+
+    // Ensure ONLY the single pre-created Admin exists initially (ZERO fake non-admin users)
+    function ensureCleanSeed() {
+      const users = getLocal(DB_KEYS.users, []);
+      if (!users.some(u => u.email === ADMIN_DEFAULT.email)) {
+        users.push({ ...ADMIN_DEFAULT });
+        setLocal(DB_KEYS.users, users);
+      }
+    }
+
+    // -------------------- THEME --------------------
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('interactup-theme', isDark ? 'dark' : 'light'); } catch (_) {}
+      showToast(isDark ? 'Dark mode enabled' : 'Light mode enabled');
+    }
+
+    // -------------------- AUTH PORTAL UI --------------------
+    function renderRoleSelector() {
+      const grid = document.getElementById('roleSelectorGrid');
+      grid.innerHTML = Object.entries(ROLES).map(([key, meta]) => {
+        const active = selectedRole === key;
+        return `
+          <button type="button" onclick="selectRole('${key}')" class="p-3 rounded-2xl border text-left transition-all duration-200 flex flex-col gap-1.5 ${
+            active
+              ? 'bg-white dark:bg-[#18181B] border-[#4F46E5] dark:border-[#6366F1] ring-2 ring-indigo-500/20 shadow-sm'
+              : 'bg-white/70 dark:bg-[#18181B]/60 border-[#E5E7EB] dark:border-[#27272A] hover:border-slate-300 dark:hover:border-zinc-600'
+          }">
+            <div class="w-8 h-8 rounded-xl flex items-center justify-center ${meta.badge}">
+              <i data-lucide="${meta.icon}" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold leading-tight">${meta.label}</p>
+              <p class="text-[10px] text-[#475569] dark:text-[#A1A1AA] truncate">${meta.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function selectRole(roleKey) {
+      selectedRole = roleKey;
+      const meta = ROLES[roleKey];
+      document.getElementById('selectedRoleTitle').textContent = `${meta.label} Portal`;
+      document.getElementById('selectedRoleIconWrap').innerHTML = `<i data-lucide="${meta.icon}" class="w-4 h-4"></i>`;
+      document.getElementById('authOrgLabel').textContent = meta.orgLabel;
+
+      const adminBox = document.getElementById('adminNoticeBox');
+      const tabs = document.getElementById('authModeTabs');
+      if (roleKey === 'admin') {
+        adminBox.classList.remove('hidden');
+        tabs.classList.add('hidden');
+        setAuthMode('login');
+        document.getElementById('selectedRoleSub').textContent = 'Pre-created administrator login only';
+      } else {
+        adminBox.classList.add('hidden');
+        tabs.classList.remove('hidden');
+        document.getElementById('selectedRoleSub').textContent = meta.desc;
+      }
+      hideAuthError();
+      renderRoleSelector();
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isSignup = mode === 'signup' && selectedRole !== 'admin';
+      document.getElementById('signupExtraFields').classList.toggle('hidden', !isSignup);
+      document.getElementById('authName').required = isSignup;
+      document.getElementById('authOrg').required = isSignup;
+
+      const loginBtn = document.getElementById('tabLoginBtn');
+      const signupBtn = document.getElementById('tabSignupBtn');
+      loginBtn.className = !isSignup ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-[#18181B] shadow-xs text-[#0F172A] dark:text-[#F4F4F5]' : 'px-3 py-1 rounded-lg text-xs font-medium text-[#475569] dark:text-[#A1A1AA]';
+      signupBtn.className = isSignup ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-[#18181B] shadow-xs text-[#0F172A] dark:text-[#F4F4F5]' : 'px-3 py-1 rounded-lg text-xs font-medium text-[#475569] dark:text-[#A1A1AA]';
+
+      document.getElementById('authSubmitBtn').innerHTML = isSignup
+        ? '<i data-lucide="user-plus" class="w-4 h-4"></i><span>Create Account</span>'
+        : '<i data-lucide="log-in" class="w-4 h-4"></i><span>Sign In</span>';
+      hideAuthError();
+      lucide.createIcons();
+    }
+
+    function showAuthError(msg) {
+      const el = document.getElementById('authErrorMsg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+    function hideAuthError() {
+      document.getElementById('authErrorMsg').classList.add('hidden');
+    }
+
+    async function syncProfileToSupabase(profile) {
+      if (!supabaseClient) return;
+      try {
+        await supabaseClient.from('profiles').upsert({
+          email: profile.email,
+          full_name: profile.name,
+          role: profile.role,
+          organization: profile.org || '',
+          bio: profile.title || '',
+          verified: Boolean(profile.verified),
+          streak_days: profile.xp || 0
+        }, { onConflict: 'email' });
+      } catch (_) {}
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      hideAuthError();
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const password = document.getElementById('authPassword').value;
+
+      if (authMode === 'signup' && selectedRole !== 'admin') {
+        const name = document.getElementById('authName').value.trim();
+        const org = document.getElementById('authOrg').value.trim();
+        const title = document.getElementById('authTitle').value.trim() || ROLES[selectedRole].label;
+
+        const users = getLocal(DB_KEYS.users, []);
+        if (users.some(u => u.email === email)) {
+          return showAuthError('An account with this email already exists. Please login instead.');
+        }
+
+        if (supabaseClient) {
+          try {
+            const { data, error } = await supabaseClient.auth.signUp({
+              email,
+              password,
+              options: {
+                emailRedirectTo: SITE_REDIRECT_URL,
+                data: { full_name: name, role: selectedRole, organization: org }
+              }
+            });
+            if (error && !/already registered/i.test(error.message)) {
+              return showAuthError(error.message);
+            }
+            if (data?.user && !data.session) {
+              const pendingUser = { email, password, name, role: selectedRole, org, title, verified: false, xp: 10, createdAt: new Date().toISOString() };
+              users.push(pendingUser);
+              setLocal(DB_KEYS.users, users);
+              showToast('Account created. Check your inbox to confirm if required.');
+              setAuthMode('login');
+              return;
+            }
+          } catch (_) {}
+        }
+
+        const newUser = { email, password, name, role: selectedRole, org, title, verified: false, xp: 10, createdAt: new Date().toISOString() };
+        users.push(newUser);
+        setLocal(DB_KEYS.users, users);
+        await syncProfileToSupabase(newUser);
+        addNotification(`New ${ROLES[selectedRole].label} joined: ${name} (${org})`);
+        loginSession(newUser);
+        showToast(`Welcome to InteractUp, ${name}!`);
+      } else {
+        let found = null;
+        if (supabaseClient) {
+          try {
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (!error && data?.user) {
+              const { data: prof } = await supabaseClient.from('profiles').select('*').eq('email', email).maybeSingle();
+              found = {
+                email,
+                name: prof?.full_name || data.user.user_metadata?.full_name || email.split('@')[0],
+                role: prof?.role || data.user.user_metadata?.role || 'student',
+                org: prof?.organization || data.user.user_metadata?.organization || '',
+                title: prof?.bio || '',
+                verified: Boolean(prof?.verified),
+                xp: prof?.streak_days || 0
+              };
+            }
+          } catch (_) {}
+        }
+
+        if (!found) {
+          const users = getLocal(DB_KEYS.users, []);
+          found = users.find(u => u.email === email && u.password === password) || null;
+        }
+
+        if (!found) {
+          return showAuthError('Invalid email or password. Make sure you created an account first.');
+        }
+        if (selectedRole === 'admin' && found.role !== 'admin') {
+          return showAuthError('This account does not have Admin privileges.');
+        }
+        loginSession(found);
+        showToast(`Signed in as ${found.name}`);
+      }
+    }
+
+    function loginSession(user) {
+      currentUser = user;
+      setLocal(DB_KEYS.sessionUser, user);
+      document.getElementById('authPortal').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      hydrateAppUI();
+    }
+
+    async function logoutUser() {
+      if (supabaseClient) {
+        try { await supabaseClient.auth.signOut(); } catch (_) {}
+      }
+      currentUser = null;
+      try { localStorage.removeItem(DB_KEYS.sessionUser); } catch (_) {}
+      closeAllDropdowns();
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('authPortal').classList.remove('hidden');
+      document.getElementById('authForm').reset();
+      showToast('Signed out successfully');
+    }
+
+    // -------------------- AUTHENTICATED APP HYDRATION --------------------
+    function hydrateAppUI() {
+      const meta = ROLES[currentUser.role] || ROLES.student;
+      const initials = currentUser.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+
+      document.getElementById('navUserAvatar').textContent = initials;
+      document.getElementById('navUserName').textContent = currentUser.name;
+      document.getElementById('ddUserName').textContent = currentUser.name;
+      document.getElementById('ddUserEmail').textContent = currentUser.email;
+      document.getElementById('ddUserOrg').textContent = `${meta.label} · ${currentUser.org || 'InteractUp'}`;
+
+      const badge = document.getElementById('navRoleBadge');
+      badge.className = `hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${meta.badge}`;
+      badge.innerHTML = `<i data-lucide="${meta.icon}" class="w-3.5 h-3.5"></i> ${meta.label}${currentUser.verified ? ' ✓' : ''}`;
+
+      const createLabel = document.getElementById('primaryCreateBtnLabel');
+      createLabel.textContent = (currentUser.role === 'company' || currentUser.role === 'college') ? 'Post Opportunity' : (currentUser.role === 'admin' ? 'Announce' : 'Share Resource');
+
+      const canHost = ['mentor', 'college', 'company', 'admin'].includes(currentUser.role);
+      const hostBtn = document.getElementById('hostSessionBtn');
+      hostBtn.classList.toggle('hidden', !canHost);
+      hostBtn.classList.toggle('inline-flex', canHost);
+
+      renderSidebarAndNav();
+      renderSubjectCategories();
+      renderFilterChips();
+      renderFeed();
+      renderCourses();
+      renderRooms();
+      renderRightPanel();
+      renderNotifications();
+      updateXpCard();
+      switchView(currentView === 'admin' && currentUser.role !== 'admin' ? 'feed' : currentView);
+      lucide.createIcons();
+    }
+
+    function renderSidebarAndNav() {
+      const items = [
+        { id: 'feed', label: 'Feed', icon: 'newspaper' },
+        { id: 'courses', label: 'Courses', icon: 'book-open' },
+        { id: 'rooms', label: 'Study Sessions', icon: 'video' },
+        { id: 'bookmarks', label: 'Bookmarks', icon: 'bookmark' },
+        { id: 'mentors', label: 'Directory', icon: 'users' }
+      ];
+      if (currentUser.role === 'admin') {
+        items.push({ id: 'admin', label: 'Admin Console', icon: 'shield-check' });
+      }
+
+      const desktop = document.getElementById('desktopSidebarNav');
+      desktop.innerHTML = items.map(item => `
+        <button data-nav="${item.id}" onclick="switchView('${item.id}')" class="nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-all">
+          <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+          <span>${item.label}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('mobileDrawerContent').innerHTML = items.map(item => `
+        <button onclick="switchView('${item.id}'); closeMobileDrawer();" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-zinc-800">
+          <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+          <span>${item.label}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('mobileBottomNav').innerHTML = items.slice(0, 5).map(item => `
+        <button data-mob-nav="${item.id}" onclick="switchView('${item.id}')" class="mob-nav-item flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[10px] font-medium">
+          <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+          <span>${item.label.split(' ')[0]}</span>
+        </button>
+      `).join('');
+
+      const card = document.getElementById('roleActionCard');
+      if (currentUser.role === 'admin') {
+        card.innerHTML = `<h4 class="text-xs font-bold mb-1">Admin Tools</h4><p class="text-[11px] text-[#475569] dark:text-[#A1A1AA] mb-3">Approve newly registered mentors, colleges & partners.</p><button onclick="switchView('admin')" class="w-full py-2 rounded-xl text-xs font-semibold text-white bg-[#4F46E5] dark:bg-[#6366F1]">Open Admin Console</button>`;
+      } else if (['mentor', 'college', 'company'].includes(currentUser.role)) {
+        card.innerHTML = `<h4 class="text-xs font-bold mb-1">${ROLES[currentUser.role].label} Hub</h4><p class="text-[11px] text-[#475569] dark:text-[#A1A1AA] mb-3">Schedule a live session or post verified opportunities.</p><button onclick="openSessionModal()" class="w-full py-2 rounded-xl text-xs font-semibold text-white bg-[#4F46E5] dark:bg-[#6366F1]">Host Live Session</button>`;
+      } else {
+        card.innerHTML = `<h4 class="text-xs font-bold mb-1">Student Contributor</h4><p class="text-[11px] text-[#475569] dark:text-[#A1A1AA] mb-3">Share notes & hackathon updates to climb the leaderboard.</p><button onclick="openCreatePostModal()" class="w-full py-2 rounded-xl text-xs font-semibold text-white bg-[#4F46E5] dark:bg-[#6366F1]">Share Resource</button>`;
+      }
+      lucide.createIcons();
+    }
+
+    function toggleCategories() {
+      categoriesOpen = !categoriesOpen;
+      document.getElementById('categoriesList').classList.toggle('hidden', !categoriesOpen);
+      document.getElementById('catChevron').style.transform = categoriesOpen ? 'rotate(0deg)' : 'rotate(-90deg)';
+    }
+
+    function renderSubjectCategories() {
+      document.getElementById('categoriesList').innerHTML = SUBJECT_TRACKS.map(track => `
+        <button onclick="switchView('feed'); openCreatePostModal('Study Notes'); document.getElementById('postTagsInput').value='${track}';" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-[#475569] dark:text-[#A1A1AA] hover:bg-slate-100 dark:hover:bg-zinc-800 hover:text-[#0F172A] dark:hover:text-white transition-colors truncate">
+          # ${track}
+        </button>
+      `).join('');
+    }
+
+    function switchView(view) {
+      currentView = view;
+      ['feed', 'courses', 'rooms', 'bookmarks', 'mentors', 'admin'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== view);
+      });
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const active = btn.dataset.nav === view;
+        btn.className = active
+          ? 'nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold bg-indigo-50 text-[#4F46E5] dark:bg-indigo-500/15 dark:text-[#818CF8] border border-indigo-200/60 dark:border-indigo-500/30'
+          : 'nav-item w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-[#475569] dark:text-[#A1A1AA] hover:bg-slate-100 dark:hover:bg-zinc-800';
+      });
+      document.querySelectorAll('.mob-nav-item').forEach(btn => {
+        const active = btn.dataset.mobNav === view;
+        btn.className = active
+          ? 'mob-nav-item flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[10px] font-semibold text-[#4F46E5] dark:text-[#818CF8]'
+          : 'mob-nav-item flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[10px] font-medium text-[#475569] dark:text-[#A1A1AA]';
+      });
+
+      if (view === 'bookmarks') renderBookmarks();
+      if (view === 'mentors') renderDirectory();
+      if (view === 'admin') renderAdminConsole();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    // -------------------- FEED, POSTS & COMMENTS --------------------
+    function renderFilterChips() {
+      document.getElementById('filterChipsContainer').innerHTML = TOPICS.map(t => `
+        <button onclick="selectedTopic='${t}'; renderFilterChips(); renderFeed();" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition-all ${
+          selectedTopic === t
+            ? 'bg-[#4F46E5] dark:bg-[#6366F1] text-white border-[#4F46E5]'
+            : 'bg-white dark:bg-[#18181B] text-[#475569] dark:text-[#A1A1AA] border-[#E5E7EB] dark:border-[#27272A]'
+        }">${t}</button>
+      `).join('');
+    }
+
+    function renderFeed() {
+      const posts = getLocal(DB_KEYS.posts, []);
+      const filtered = selectedTopic === 'All' ? posts : posts.filter(p => p.category === selectedTopic);
+      const container = document.getElementById('feedContainer');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-[#18181B] border border-dashed border-[#E5E7EB] dark:border-[#27272A] rounded-2xl p-10 text-center space-y-3">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" onerror="this.style.display='none'" alt="Empty feed" class="w-36 h-24 object-cover rounded-xl mx-auto opacity-85" />
+            <h3 class="text-base font-bold">No posts here yet</h3>
+            <p class="text-xs text-[#475569] dark:text-[#A1A1AA] max-w-sm mx-auto">Start clean! Be the first to share a study resource, hackathon announcement, or opportunity with the network.</p>
+            <button onclick="openCreatePostModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#4F46E5] dark:bg-[#6366F1]">
+              <i data-lucide="plus" class="w-4 h-4"></i> Create First Post
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = filtered.map(postCardHTML).join('');
+      lucide.createIcons();
+    }
+
+    function postCardHTML(p) {
+      const roleMeta = ROLES[p.authorRole] || ROLES.student;
+      const upvoted = (p.upvotedBy || []).includes(currentUser.email);
+      const bookmarked = (p.bookmarkedBy || []).includes(currentUser.email);
+      const canVerify = ['mentor', 'admin'].includes(currentUser.role);
+      const canDelete = currentUser.role === 'admin' || p.authorEmail === currentUser.email;
+
+      return `
+        <article class="bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] rounded-2xl p-5 shadow-soft hover:shadow-card-hover transition-all animate-fade-up space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#4F46E5] to-violet-600 text-white text-xs font-bold flex items-center justify-center shrink-0">
+                ${p.authorName.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-bold truncate">${p.authorName}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${roleMeta.badge}">${roleMeta.label}</span>
+                  ${p.verified ? `<span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400"><i data-lucide="badge-check" class="w-3 h-3"></i> Verified</span>` : ''}
+                </div>
+                <p class="text-[11px] text-[#475569] dark:text-[#A1A1AA]">${p.category} · ${new Date(p.createdAt).toLocaleDateString()}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1">
+              ${canVerify ? `<button onclick="toggleVerifyPost(${p.id})" title="Toggle Verified" class="p-1.5 rounded-lg text-xs hover:bg-emerald-50 dark:hover:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"><i data-lucide="badge-check" class="w-4 h-4"></i></button>` : ''}
+              ${canDelete ? `<button onclick="deletePost(${p.id})" title="Delete post" class="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/15 text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+            </div>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-bold leading-snug">${p.title}</h3>
+          <p class="text-sm text-[#475569] dark:text-zinc-300 leading-relaxed">${p.summary}</p>
+
+          ${p.imageUrl ? `<img src="${p.imageUrl}" onerror="this.style.display='none'" alt="${p.title}" class="w-full max-h-72 object-cover rounded-xl border border-[#E5E7EB] dark:border-[#27272A]" />` : ''}
+
+          <div class="flex flex-wrap gap-1.5">
+            ${(p.tags || []).map(t => `<span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-indigo-50 text-[#4F46E5] dark:bg-indigo-500/10 dark:text-[#818CF8]">#${t}</span>`).join('')}
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-[#E5E7EB] dark:border-[#27272A]">
+            <div class="flex items-center gap-1.5">
+              <button onclick="toggleUpvote(${p.id})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold ${upvoted ? 'bg-indigo-50 text-[#4F46E5] dark:bg-indigo-500/20 dark:text-[#818CF8]' : 'hover:bg-slate-100 dark:hover:bg-zinc-800 text-[#475569] dark:text-[#A1A1AA]'}">
+                <i data-lucide="arrow-big-up" class="w-4 h-4"></i> ${(p.upvotedBy || []).length}
+              </button>
+              <button onclick="toggleBookmark(${p.id})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold ${bookmarked ? 'bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400' : 'hover:bg-slate-100 dark:hover:bg-zinc-800 text-[#475569] dark:text-[#A1A1AA]'}">
+                <i data-lucide="bookmark" class="w-4 h-4"></i> ${bookmarked ? 'Saved' : 'Save'}
+              </button>
+            </div>
+            <button onclick="toggleComments(${p.id})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold hover:bg-slate-100 dark:hover:bg-zinc-800 text-[#475569] dark:text-[#A1A1AA]">
+              <i data-lucide="message-square" class="w-4 h-4"></i> ${(p.comments || []).length}
+            </button>
+          </div>
+
+          ${p.commentsOpen ? `
+            <div class="pt-3 border-t border-[#E5E7EB] dark:border-[#27272A] space-y-2">
+              ${(p.comments || []).map(c => `
+                <div class="text-xs p-2.5 rounded-xl bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A]">
+                  <span class="font-bold">${c.author}</span> <span class="text-[#475569] dark:text-[#A1A1AA]">· ${c.text}</span>
+                </div>
+              `).join('')}
+              <form onsubmit="addComment(event, ${p.id})" class="flex gap-2">
+                <input name="comment" required type="text" placeholder="Write a comment..." class="flex-1 px-3 py-2 rounded-xl text-xs bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+                <button type="submit" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#4F46E5] dark:bg-[#6366F1] text-white">Reply</button>
+              </form>
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function openCreatePostModal(defaultCategory) {
+      if (defaultCategory) document.getElementById('postCategoryInput').value = defaultCategory;
+      document.getElementById('createPostModal').classList.remove('hidden');
+    }
+
+    async function handleCreatePost(e) {
+      e.preventDefault();
+      const posts = getLocal(DB_KEYS.posts, []);
+      const title = document.getElementById('postTitleInput').value.trim();
+      const category = document.getElementById('postCategoryInput').value;
+      const tagsRaw = document.getElementById('postTagsInput').value.trim();
+      const summary = document.getElementById('postSummaryInput').value.trim();
+      const imageUrl = document.getElementById('postImageInput').value.trim();
+
+      const newPost = {
+        id: Date.now(),
+        authorEmail: currentUser.email,
+        authorName: currentUser.name,
+        authorRole: currentUser.role,
+        category,
+        title,
+        summary,
+        imageUrl,
+        tags: tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [category],
+        verified: currentUser.role === 'admin',
+        upvotedBy: [currentUser.email],
+        bookmarkedBy: [],
+        comments: [],
+        commentsOpen: false,
+        createdAt: new Date().toISOString()
+      };
+
+      posts.unshift(newPost);
+      setLocal(DB_KEYS.posts, posts);
+
+      if (supabaseClient) {
+        try {
+          const { data: prof } = await supabaseClient.from('profiles').select('id').eq('email', currentUser.email).maybeSingle();
+          if (prof?.id) {
+            await supabaseClient.from('posts').insert({
+              author_id: prof.id,
+              title,
+              body: summary,
+              topic: category,
+              resource_url: imageUrl || null,
+              is_verified: newPost.verified
+            });
+          }
+        } catch (_) {}
+      }
+
+      awardXp(25);
+      addNotification(`${currentUser.name} posted: "${title}"`);
+      e.target.reset();
+      closeModal('createPostModal');
+      renderFeed();
+      renderRightPanel();
+      showToast('Published! +25 XP earned');
+    }
+
+    function toggleUpvote(id) {
+      const posts = getLocal(DB_KEYS.posts, []);
+      const p = posts.find(x => x.id === id);
+      if (!p) return;
+      p.upvotedBy = p.upvotedBy || [];
+      const idx = p.upvotedBy.indexOf(currentUser.email);
+      if (idx > -1) p.upvotedBy.splice(idx, 1); else p.upvotedBy.push(currentUser.email);
+      setLocal(DB_KEYS.posts, posts);
+      renderFeed();
+      if (currentView === 'bookmarks') renderBookmarks();
+    }
+
+    function toggleBookmark(id) {
+      const posts = getLocal(DB_KEYS.posts, []);
+      const p = posts.find(x => x.id === id);
+      if (!p) return;
+      p.bookmarkedBy = p.bookmarkedBy || [];
+      const idx = p.bookmarkedBy.indexOf(currentUser.email);
+      if (idx > -1) p.bookmarkedBy.splice(idx, 1); else p.bookmarkedBy.push(currentUser.email);
+      setLocal(DB_KEYS.posts, posts);
+      renderFeed();
+      if (currentView === 'bookmarks') renderBookmarks();
+      showToast(idx > -1 ? 'Removed from bookmarks' : 'Saved to bookmarks');
+    }
+
+    function toggleVerifyPost(id) {
+      const posts = getLocal(DB_KEYS.posts, []);
+      const p = posts.find(x => x.id === id);
+      if (!p) return;
+      p.verified = !p.verified;
+      setLocal(DB_KEYS.posts, posts);
+      renderFeed();
+      showToast(p.verified ? 'Post marked as Verified' : 'Verification removed');
+    }
+
+    function deletePost(id) {
+      const posts = getLocal(DB_KEYS.posts, []).filter(x => x.id !== id);
+      setLocal(DB_KEYS.posts, posts);
+      renderFeed();
+      if (currentView === 'admin') renderAdminConsole();
+      showToast('Post deleted');
+    }
+
+    function toggleComments(id) {
+      const posts = getLocal(DB_KEYS.posts, []);
+      const p = posts.find(x => x.id === id);
+      if (!p) return;
+      p.commentsOpen = !p.commentsOpen;
+      setLocal(DB_KEYS.posts, posts);
+      renderFeed();
+    }
+
+    function addComment(e, id) {
+      e.preventDefault();
+      const text = e.target.comment.value.trim();
+      const posts = getLocal(DB_KEYS.posts, []);
+      const p = posts.find(x => x.id === id);
+      if (!p || !text) return;
+      p.comments = p.comments || [];
+      p.comments.push({ author: currentUser.name, text });
+      setLocal(DB_KEYS.posts, posts);
+      awardXp(10);
+      renderFeed();
+      showToast('Comment added! +10 XP');
+    }
+
+    // -------------------- SESSIONS, COURSES, BOOKMARKS, DIRECTORY --------------------
+    function openSessionModal() { document.getElementById('sessionModal').classList.remove('hidden'); }
+
+    async function handleCreateSession(e) {
+      e.preventDefault();
+      const sessions = getLocal(DB_KEYS.sessions, []);
+      const newSession = {
+        id: Date.now(),
+        title: document.getElementById('sessionTitleInput').value.trim(),
+        schedule: document.getElementById('sessionScheduleInput').value.trim(),
+        topic: document.getElementById('sessionTopicInput').value.trim(),
+        link: document.getElementById('sessionLinkInput').value.trim(),
+        hostName: currentUser.name,
+        hostRole: currentUser.role,
+        attendees: [currentUser.email]
+      };
+      sessions.unshift(newSession);
+      setLocal(DB_KEYS.sessions, sessions);
+
+      if (supabaseClient) {
+        try {
+          const { data: prof } = await supabaseClient.from('profiles').select('id').eq('email', currentUser.email).maybeSingle();
+          if (prof?.id) {
+            await supabaseClient.from('study_sessions').insert({
+              host_id: prof.id,
+              title: newSession.title,
+              subject: newSession.topic,
+              scheduled_at: new Date().toISOString(),
+              meeting_url: newSession.link || null
+            });
+          }
+        } catch (_) {}
+      }
+
+      awardXp(20);
+      addNotification(`Live session scheduled: "${newSession.title}"`);
+      e.target.reset();
+      closeModal('sessionModal');
+      renderRooms();
+      renderRightPanel();
+      showToast('Session scheduled!');
+    }
+
+    function toggleSessionRsvp(id) {
+      const sessions = getLocal(DB_KEYS.sessions, []);
+      const s = sessions.find(x => x.id === id);
+      if (!s) return;
+      s.attendees = s.attendees || [];
+      const idx = s.attendees.indexOf(currentUser.email);
+      if (idx > -1) s.attendees.splice(idx, 1); else { s.attendees.push(currentUser.email); awardXp(15); }
+      setLocal(DB_KEYS.sessions, sessions);
+      renderRooms();
+      renderRightPanel();
+      showToast(idx > -1 ? 'RSVP cancelled' : 'RSVP confirmed! +15 XP');
+    }
+
+    function renderRooms() {
+      const sessions = getLocal(DB_KEYS.sessions, []);
+      const container = document.getElementById('roomsContainer');
+      if (sessions.length === 0) {
+        container.innerHTML = `<div class="bg-white dark:bg-[#18181B] border border-dashed border-[#E5E7EB] dark:border-[#27272A] rounded-2xl p-10 text-center text-sm text-[#475569] dark:text-[#A1A1AA]">No live study sessions scheduled yet. Mentors, Colleges, Partners & Admin can host one anytime.</div>`;
+        return;
+      }
+      container.innerHTML = sessions.map(s => {
+        const joined = (s.attendees || []).includes(currentUser.email);
+        return `
+          <div class="bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] rounded-2xl p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-[11px] font-semibold text-[#4F46E5] dark:text-[#818CF8]">${s.topic} · ${s.schedule}</span>
+              <h3 class="text-base font-bold">${s.title}</h3>
+              <p class="text-xs text-[#475569] dark:text-[#A1A1AA]">Hosted by ${s.hostName} (${ROLES[s.hostRole]?.label || s.hostRole}) · ${(s.attendees || []).length} attending</p>
+            </div>
+            <button onclick="toggleSessionRsvp(${s.id})" class="px-4 py-2 rounded-xl text-xs font-semibold shrink-0 ${joined ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30' : 'bg-[#4F46E5] dark:bg-[#6366F1] text-white'}">
+              ${joined ? '✓ RSVP Confirmed' : 'Join Session'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCourses() {
+      document.getElementById('coursesContainer').innerHTML = COURSES.map(c => `
+        <div class="bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] rounded-2xl overflow-hidden shadow-soft flex flex-col">
+          <img src="${c.img}" alt="${c.title}" class="w-full h-36 object-cover" />
+          <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="text-sm font-bold">${c.title}</h3>
+              <p class="text-xs text-[#475569] dark:text-[#A1A1AA] mt-0.5">${c.provider} · ${c.duration} · ${c.level}</p>
+            </div>
+            <button onclick="showToast('Enrolled in ${c.title}!')" class="w-full py-2 rounded-xl text-xs font-semibold text-white bg-[#4F46E5] dark:bg-[#6366F1]">Start Track</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBookmarks() {
+      const saved = getLocal(DB_KEYS.posts, []).filter(p => (p.bookmarkedBy || []).includes(currentUser.email));
+      document.getElementById('bookmarksContainer').innerHTML = saved.length
+        ? saved.map(postCardHTML).join('')
+        : `<div class="bg-white dark:bg-[#18181B] border border-dashed border-[#E5E7EB] dark:border-[#27272A] rounded-2xl p-10 text-center text-sm text-[#475569] dark:text-[#A1A1AA]">No bookmarked posts yet.</div>`;
+      lucide.createIcons();
+    }
+
+    function renderDirectory() {
+      const users = getLocal(DB_KEYS.users, []).filter(u => u.role !== 'admin');
+      const container = document.getElementById('mentorsContainer');
+      if (users.length === 0) {
+        container.innerHTML = `<div class="col-span-full bg-white dark:bg-[#18181B] border border-dashed border-[#E5E7EB] dark:border-[#27272A] rounded-2xl p-10 text-center text-sm text-[#475569] dark:text-[#A1A1AA]">No non-admin users have registered yet. Sign up as a Student, Mentor, College, or Company to appear here!</div>`;
+        return;
+      }
+      container.innerHTML = users.map(u => `
+        <div class="bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A] rounded-2xl p-5 shadow-soft space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">${u.name} ${u.verified ? '✓' : ''}</h3>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${ROLES[u.role].badge}">${ROLES[u.role].label}</span>
+          </div>
+          <p class="text-xs text-[#475569] dark:text-[#A1A1AA]">${u.title || ''} · ${u.org || ''}</p>
+          <p class="text-[11px] font-semibold text-[#4F46E5] dark:text-[#818CF8]">${u.xp || 0} XP</p>
+        </div>
+      `).join('');
+    }
+
+    // -------------------- ADMIN CONSOLE --------------------
+    function renderAdminConsole() {
+      const users = getLocal(DB_KEYS.users, []);
+      const posts = getLocal(DB_KEYS.posts, []);
+      const sessions = getLocal(DB_KEYS.sessions, []);
+
+      document.getElementById('adminStatsGrid').innerHTML = `
+        <div class="p-4 rounded-2xl bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A]"><p class="text-2xl font-extrabold text-[#4F46E5] dark:text-[#818CF8]">${users.length}</p><p class="text-xs text-[#475569] dark:text-[#A1A1AA]">Total Users</p></div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A]"><p class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">${users.filter(u => u.verified).length}</p><p class="text-xs text-[#475569] dark:text-[#A1A1AA]">Verified</p></div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A]"><p class="text-2xl font-extrabold">${posts.length}</p><p class="text-xs text-[#475569] dark:text-[#A1A1AA]">Posts</p></div>
+        <div class="p-4 rounded-2xl bg-white dark:bg-[#18181B] border border-[#E5E7EB] dark:border-[#27272A]"><p class="text-2xl font-extrabold text-amber-500">${sessions.length}</p><p class="text-xs text-[#475569] dark:text-[#A1A1AA]">Sessions</p></div>
+      `;
+
+      document.getElementById('adminUserCountBadge').textContent = `${users.length} accounts`;
+      document.getElementById('adminUsersTableBody').innerHTML = users.map(u => `
+        <tr class="hover:bg-slate-50/70 dark:hover:bg-zinc-800/40">
+          <td class="px-4 py-3"><p class="font-semibold">${u.name}</p><p class="text-[11px] text-[#475569] dark:text-[#A1A1AA]">${u.email}</p></td>
+          <td class="px-4 py-3"><span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${ROLES[u.role].badge}">${ROLES[u.role].label}</span></td>
+          <td class="px-4 py-3 text-[#475569] dark:text-[#A1A1AA]">${u.org || '—'}</td>
+          <td class="px-4 py-3">${u.verified ? '<span class="text-emerald-600 dark:text-emerald-400 font-semibold">Verified</span>' : '<span class="text-amber-600 dark:text-amber-400">Pending</span>'}</td>
+          <td class="px-4 py-3 text-right space-x-1">
+            ${u.role !== 'admin' ? `
+              <button onclick="toggleVerifyUser('${u.email}')" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[#4F46E5] dark:bg-indigo-500/15 dark:text-[#818CF8] font-semibold">${u.verified ? 'Unverify' : 'Verify'}</button>
+              <button onclick="removeUser('${u.email}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400 font-semibold">Remove</button>
+            ` : '<span class="text-[11px] text-slate-400">System</span>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function toggleVerifyUser(email) {
+      const users = getLocal(DB_KEYS.users, []);
+      const u = users.find(x => x.email === email);
+      if (u) {
+        u.verified = !u.verified;
+        setLocal(DB_KEYS.users, users);
+        if (supabaseClient) {
+          try { await supabaseClient.from('profiles').update({ verified: u.verified }).eq('email', email); } catch (_) {}
+        }
+        renderAdminConsole();
+        showToast(`${u.name} ${u.verified ? 'verified' : 'unverified'}`);
+      }
+    }
+
+    function removeUser(email) {
+      const users = getLocal(DB_KEYS.users, []).filter(x => x.email !== email);
+      setLocal(DB_KEYS.users, users);
+      renderAdminConsole();
+      renderRightPanel();
+      showToast('User removed');
+    }
+
+    // -------------------- RIGHT PANEL, XP & NOTIFICATIONS --------------------
+    function awardXp(pts) {
+      const users = getLocal(DB_KEYS.users, []);
+      const u = users.find(x => x.email === currentUser.email);
+      if (u) {
+        u.xp = (u.xp || 0) + pts;
+        currentUser.xp = u.xp;
+        setLocal(DB_KEYS.users, users);
+        setLocal(DB_KEYS.sessionUser, currentUser);
+        updateXpCard();
+      }
+    }
+
+    function updateXpCard() {
+      const xp = currentUser.xp || 0;
+      document.getElementById('userXpBadge').textContent = `${xp} XP`;
+      document.getElementById('userXpBar').style.width = `${Math.min(100, Math.max(8, (xp % 200) / 2))}%`;
+    }
+
+    function renderRightPanel() {
+      const sessions = getLocal(DB_KEYS.sessions, []).slice(0, 3);
+      document.getElementById('rightSessionsList').innerHTML = sessions.length
+        ? sessions.map(s => `
+            <div class="p-3 rounded-xl bg-[#FAFAFA] dark:bg-[#0E0E10] border border-[#E5E7EB] dark:border-[#27272A] flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-bold truncate">${s.title}</p>
+                <p class="text-[11px] text-[#475569] dark:text-[#A1A1AA] truncate">${s.schedule}</p>
+              </div>
+              <button onclick="switchView('rooms')" class="text-[11px] font-semibold text-[#4F46E5] dark:text-[#818CF8] shrink-0">View</button>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-[#475569] dark:text-[#A1A1AA]">No upcoming sessions yet.</p>`;
+
+      const leaders = getLocal(DB_KEYS.users, [])
+        .filter(u => u.role !== 'admin')
+        .sort((a, b) => (b.xp || 0) - (a.xp || 0))
+        .slice(0, 5);
+
+      document.getElementById('leaderboardList').innerHTML = leaders.length
+        ? leaders.map((u, i) => `
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="truncate font-medium"><strong class="text-[#4F46E5] dark:text-[#818CF8] mr-1">#${i + 1}</strong> ${u.name}</span>
+              <span class="font-bold shrink-0">${u.xp || 0}</span>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-[#475569] dark:text-[#A1A1AA]">Leaderboard updates as users register and earn XP.</p>`;
+    }
+
+    function addNotification(text) {
+      const list = getLocal(DB_KEYS.notifications, []);
+      list.unshift({ text, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+      setLocal(DB_KEYS.notifications, list.slice(0, 20));
+      renderNotifications();
+    }
+
+    function renderNotifications() {
+      const list = getLocal(DB_KEYS.notifications, []);
+      document.getElementById('notifDot').classList.toggle('hidden', list.length === 0);
+      document.getElementById('notifList').innerHTML = list.length
+        ? list.map(n => `<div class="px-4 py-3 text-xs"><p class="font-medium">${n.text}</p><p class="text-[10px] text-[#475569] dark:text-[#A1A1AA] mt-0.5">${n.time}</p></div>`).join('')
+        : `<p class="px-4 py-6 text-xs text-center text-[#475569] dark:text-[#A1A1AA]">All caught up!</p>`;
+    }
+
+    function clearNotifications() {
+      setLocal(DB_KEYS.notifications, []);
+      renderNotifications();
+    }
+
+    // -------------------- CMD+K, DROPDOWNS & TOAST --------------------
+    function openCommandPalette() {
+      document.getElementById('commandPaletteModal').classList.remove('hidden');
+      const input = document.getElementById('commandSearchInput');
+      input.value = '';
+      input.focus();
+      renderCommandResults('');
+    }
+    document.getElementById('commandSearchInput').addEventListener('input', e => renderCommandResults(e.target.value));
+
+    function renderCommandResults(q) {
+      const query = q.trim().toLowerCase();
+      const posts = getLocal(DB_KEYS.posts, []).filter(p => !query || p.title.toLowerCase().includes(query)).map(p => ({ label: p.title, type: 'Post', view: 'feed' }));
+      const sessions = getLocal(DB_KEYS.sessions, []).filter(s => !query || s.title.toLowerCase().includes(query)).map(s => ({ label: s.title, type: 'Session', view: 'rooms' }));
+      const users = getLocal(DB_KEYS.users, []).filter(u => !query || u.name.toLowerCase().includes(query)).map(u => ({ label: u.name, type: ROLES[u.role].label, view: 'mentors' }));
+      const all = [...posts, ...sessions, ...users].slice(0, 8);
+      document.getElementById('commandResults').innerHTML = all.length
+        ? all.map(i => `<button onclick="switchView('${i.view}'); closeModal('commandPaletteModal');" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs hover:bg-slate-100 dark:hover:bg-zinc-800"><span class="font-semibold truncate">${i.label}</span><span class="px-2 py-0.5 rounded bg-indigo-50 text-[#4F46E5] dark:bg-indigo-500/15 dark:text-[#818CF8]">${i.type}</span></button>`).join('')
+        : `<p class="text-xs text-center py-6 text-[#475569] dark:text-[#A1A1AA]">No results found.</p>`;
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function toggleDropdown(id) {
+      ['notifDropdown', 'profileDropdown'].forEach(d => {
+        if (d !== id) document.getElementById(d).classList.add('hidden');
+      });
+      document.getElementById(id).classList.toggle('hidden');
+    }
+    function closeAllDropdowns() {
+      document.getElementById('notifDropdown').classList.add('hidden');
+      document.getElementById('profileDropdown').classList.add('hidden');
+    }
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileDrawerBackdrop').classList.remove('hidden');
+      document.getElementById('mobileDrawer').classList.remove('-translate-x-full');
+    });
+    function closeMobileDrawer() {
+      document.getElementById('mobileDrawerBackdrop').classList.add('hidden');
+      document.getElementById('mobileDrawer').classList.add('-translate-x-full');
+    }
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && currentUser) {
+        e.preventDefault();
+        openCommandPalette();
+      } else if (e.key === 'Escape') {
+        ['createPostModal', 'sessionModal', 'commandPaletteModal'].forEach(closeModal);
+      }
+    });
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast-enter pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#0F172A] dark:bg-white text-white dark:text-[#0F172A] shadow-lg';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }
+
+    // -------------------- INIT --------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      ensureCleanSeed();
+      selectRole('student');
+      const savedSession = getLocal(DB_KEYS.sessionUser, null);
+      if (savedSession) {
+        loginSession(savedSession);
+      } else {
+        lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
